@@ -48,4 +48,15 @@ GitHub → Settings → Developer settings → GitHub Apps → click your app �
   * GH_APP_PRIVATE_KEY - place what is inside *.pem file which created on `Create private token` step
 * Install App on your account
 
-
+## Ruleset for Repository
+It is necessary to add 2 Rulesets: `main` and `develop` (actually names could be different but it is good to have these names since they are straight forward)
+* `main` Ruleset
+  * Add App created above into `Bypass list`
+  * Target branch criteria: `main`
+  * Select: `Restrict deletions`
+  * Select: `Block force pushes`
+* `develop` Ruleset
+  * Add App created above into `Bypass list`
+  * Target branch criteria: `develop`
+  * Select: `Restrict deletions`
+  * UNSELECT: `Block force pushes` (otherwise file with release version, for example `project.json` will not be sync between `main` and `develop`
