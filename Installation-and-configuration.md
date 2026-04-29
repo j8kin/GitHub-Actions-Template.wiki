@@ -1,7 +1,7 @@
 Just clone repository.
 The main files are located in `.github/workflow` folder:
-* create-release-from-master.yml
-* create-release-pr-into-master.yml
+* create-release-from-main.yml
+* create-release-pr-into-main.yml
 
 Additional file which depends on project settings:
 * package.json - or any other which could contain current release version
@@ -35,7 +35,7 @@ GitHub App Repository permissions:
 * Select `Repository permissions` as mention above
 * Click to create App
 * Create private token and add to application
-* Create 2 repository Secretes:
+* Create 2 repository Secretes (you may use a different names in this case replace them in *.yaml):
   * GH_APP_ID - place App Name here which is just created
   * GH_APP_PRIVATE_KEY - place what is inside *.pem file which created on `Create private token` step
 * Install App on your account
