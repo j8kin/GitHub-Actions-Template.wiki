@@ -35,6 +35,9 @@ GitHub App Repository permissions:
 * Select `Repository permissions` as mention above
 * Click to create App
 * Create private token and add to application
+* Create 2 repository Secretes:
+  * GH_APP_ID - place App Name here which is just created
+  * GH_APP_PRIVATE_KEY - place what is inside *.pem file which created on `Create private token` step
 * Install App on your account
 
 
