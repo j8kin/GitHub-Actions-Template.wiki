@@ -16,6 +16,13 @@ By default release (or golden source) branch which used to create GitHub Release
 
 By default for integration branch used `develop` branch.
 
+## GitHub Label
+To separate auto created PRs it is necessary to add label 'release' in GitHub Labels:
+* GoTo GitHub Issues
+* Click on `Labels`
+* Click on `New Label`
+* Create new label `release` (Optional: add information that this label is used by GitHub Action PRs)
+
 ## GitHub Application
 GitHub actions use custom `GitHub` application to create tokens to create PR's from `develop` to `main`
 
