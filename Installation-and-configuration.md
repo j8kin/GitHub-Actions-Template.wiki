@@ -1,0 +1,40 @@
+Just clone repository.
+The main files are located in `.github/workflow` folder:
+* create-release-from-master.yml
+* create-release-pr-into-master.yml
+
+Additional file which depends on project settings:
+* package.json - or any other which could contain current release version
+
+# Additional configurations
+## Release version file
+
+If project used some other file to locate current version, GitHub-action: `create-release-from-master.yml` need to be updated to use your settings file instead of `package.json`
+
+## Release and working branches
+By default release (or golden source) branch which used to create GitHub Release (and which could be used to publish artifacts, for example, in www.npmjs.com) named `main`. If necessary then replace it in both GitHub action *.yaml files.
+
+By default for integration branch used `develop` branch.
+
+## GitHub Application
+GitHub actions use custom `GitHub` application to create tokens to create PR's from `develop` to `main`
+
+If you already have GitHub application it is Ok to us it but it is preferable to create a new one only for this repository.
+
+GitHub App Repository permissions:
+* Contents (Read and write access)
+* Pull requests (Read and write access)
+* Metadata (Read-only) - this parameter is mandatory for GitHub Apps and will be set automatically and could not be modified
+
+### How to create and setup GitHub Application
+* Open your account [Developer Settings](https://github.com/settings/apps) 
+* Click on GitHub Apps 
+* Click on `New GitHub App` button
+* Fill mandatory fields
+* Uncheck `Webhook -> Active`
+* Select `Repository permissions` as mention above
+* Click to create App
+* Create private token and add to application
+* Install App on your account
+
+
