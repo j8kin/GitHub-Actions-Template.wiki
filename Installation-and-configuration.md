@@ -1,62 +1,68 @@
-Just clone repository.
-The main files are located in `.github/workflow` folder:
-* create-release-from-main.yml
-* create-release-pr-into-main.yml
+Clone this repository to get started.
 
-Additional file which depends on project settings:
-* package.json - or any other which could contain current release version
+The main workflow files are located in the `.github/workflows` directory:
+* `create-release-from-main.yml`
+* `create-release-pr-into-main.yml`
 
-# Additional configurations
+Additional file that may vary per project:
+* `package.json` — or any other file that contains the current release version
+
+# Additional Configuration
 ## Release version file
 
-If project used some other file to locate current version, GitHub-action: `create-release-from-master.yml` need to be updated to use your settings file instead of `package.json`
+If your project uses a different file to store the current version, update `create-release-from-main.yml` to reference that file instead of `package.json`.
 
 ## Release and working branches
-By default release (or golden source) branch which used to create GitHub Release (and which could be used to publish artifacts, for example, in www.npmjs.com) named `main`. If necessary then replace it in both GitHub action *.yaml files.
 
-By default for integration branch used `develop` branch.
+By default, the release branch (used to create GitHub Releases and publish artifacts, e.g. to [npmjs.com](https://www.npmjs.com)) is named `main`. If needed, replace it in both GitHub Actions `*.yml` files.
+
+By default, the integration branch is `develop`.
 
 ## GitHub Label
-To separate auto created PRs it is necessary to add label 'release' in GitHub Labels:
-* GoTo GitHub Issues
-* Click on `Labels`
-* Click on `New Label`
-* Create new label `release` (Optional: add information that this label is used by GitHub Action PRs)
+
+To distinguish auto-created PRs, add a `release` label in GitHub:
+* Go to **Issues**
+* Click **Labels**
+* Click **New Label**
+* Create a new label named `release` (optional: add a description noting it is used by GitHub Actions)
 
 ## GitHub Application
-GitHub actions use custom `GitHub` application to create tokens to create PR's from `develop` to `main`
 
-If you already have GitHub application it is Ok to us it but it is preferable to create a new one only for this repository.
+The workflows use a custom GitHub App to generate tokens for creating PRs from `develop` to `main`.
 
-GitHub App Repository permissions:
-* Contents (Read and write access)
-* Pull requests (Read and write access)
-* Metadata (Read-only) - this parameter is mandatory for GitHub Apps and will be set automatically and could not be modified
+If you already have a GitHub App you can reuse it, but it is recommended to create a dedicated one for this repository.
 
-### How to create and setup GitHub Application
-* Open your account [Developer Settings](https://github.com/settings/apps) 
-* Click on GitHub Apps 
-* Click on `New GitHub App` button
-* Fill mandatory fields
-* Uncheck `Webhook -> Active`
-* Select `Repository permissions` as mention above
-* Click to create App
-* Create private token and add to application
-* Create 2 repository Secretes (you may use a different names in this case replace them in *.yaml):
-  * GH_APP_ID - place App Id here (To find your App ID:
-GitHub → Settings → Developer settings → GitHub Apps → click your app → the App ID is shown at the top of the General page.)
-  * GH_APP_PRIVATE_KEY - place what is inside *.pem file which created on `Create private token` step
-* Install App on your account
+Required repository permissions:
+* **Contents** — Read and write
+* **Pull requests** — Read and write
+* **Metadata** — Read-only (mandatory for GitHub Apps; set automatically and cannot be changed)
 
-## Ruleset for Repository
-It is necessary to add 2 Rulesets: `main` and `develop` (actually names could be different but it is good to have these names since they are straight forward)
-* `main` Ruleset
-  * Add App created above into `Bypass list`
-  * Target branch criteria: `main`
-  * Select: `Restrict deletions`
-  * Select: `Block force pushes`
-* `develop` Ruleset
-  * Add App created above into `Bypass list`
-  * Target branch criteria: `develop`
-  * Select: `Restrict deletions`
-  * UNSELECT: `Block force pushes` (otherwise file with release version, for example `project.json` will not be sync between `main` and `develop`
+### How to create and set up a GitHub App
+
+* Open your account [Developer Settings](https://github.com/settings/apps)
+* Click **GitHub Apps**
+* Click **New GitHub App**
+* Fill in the mandatory fields
+* Uncheck **Webhook → Active**
+* Set the repository permissions as listed above
+* Click **Create GitHub App**
+* Generate a private key and save the `.pem` file
+* Create 2 repository Secrets (you may use different names — if so, update them in the `*.yml` files accordingly):
+  * `GH_APP_ID` — your App ID (find it at **GitHub → Settings → Developer settings → GitHub Apps → your app → General**)
+  * `GH_APP_PRIVATE_KEY` — the contents of the `.pem` file generated in the previous step
+* Install the App on your account
+
+## Rulesets for the Repository
+
+Add 2 Rulesets — `main` and `develop` (names can differ, but these are clear and conventional):
+
+* **`main` Ruleset**
+  * Add the App created above to the **Bypass list**
+  * Target branch: `main`
+  * Enable: **Restrict deletions**
+  * Enable: **Block force pushes**
+* **`develop` Ruleset**
+  * Add the App created above to the **Bypass list**
+  * Target branch: `develop`
+  * Enable: **Restrict deletions**
+  * **Disable: Block force pushes** (required so that the release version file, e.g. `package.json`, can be synced from `main` back to `develop`)
