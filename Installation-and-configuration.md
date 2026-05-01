@@ -66,5 +66,5 @@ Add 2 Rulesets — `main` and `develop` (names can differ, but these are clear a
   * Add the App created above to the **Bypass list**
   * Target branch: `develop`
   * Enable: **Restrict deletions**
-  * Enable: **Restrict updates**
+  * **Disable: Restrict updates**
   * **Disable: Block force pushes** (required so that the release version file, e.g. `package.json`, can be synced from `main` back to `develop`)
