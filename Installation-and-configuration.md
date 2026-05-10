@@ -64,6 +64,7 @@ Add 2 Rulesets — `main` and `develop` (names can differ, but these are clear a
   * Enable: **Block force pushes**
 * **`develop` Ruleset**
   * Add the App created above to the **Bypass list**
+  * Remove `Repository Admins` from **Bypass list** to avoid `develop` branch auto-delete when merge Release PR(s)
   * Target branch: `develop`
   * Enable: **Restrict deletions**
   * **Disable: Restrict updates**
