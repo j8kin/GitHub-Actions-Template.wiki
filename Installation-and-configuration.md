@@ -52,6 +52,12 @@ Required repository permissions:
   * `GH_APP_PRIVATE_KEY` — the contents of the `.pem` file generated in the previous step
 * Install the App on your account
 
+## Allow only merge commits
+Go to Settings → General → Pull Requests section and:
+* ✅ Keep Allow merge commits
+* Uncheck Allow squash merging
+* Uncheck Allow rebase merging
+
 ## Rulesets for the Repository
 
 Add 2 Rulesets — `main` and `develop` (names can differ, but these are clear and conventional):
@@ -59,13 +65,14 @@ Add 2 Rulesets — `main` and `develop` (names can differ, but these are clear a
 * **`main` Ruleset**
   * Add the App created above to the **Bypass list**
   * Target branch: `main`
-  * Enable: **Restrict deletions**
-  * Enable: **Restrict updates**
-  * Enable: **Block force pushes**
+  * ✅ **Restrict deletions**
+  * ✅ **Restrict updates**
+  * ✅ **Block force pushes**
 * **`develop` Ruleset**
   * Add the App created above to the **Bypass list**
   * Remove `Repository Admins` from **Bypass list** to avoid `develop` branch auto-delete when merge Release PR(s)
   * Target branch: `develop`
-  * Enable: **Restrict deletions**
+  * ✅ **Restrict deletions**
+  * ✅ **Require Pull Request before merging** (nice to have: require 1 approver and approve from owner)
   * **Disable: Restrict updates**
-  * **Disable: Block force pushes** (required so that the release version file, e.g. `package.json`, can be synced from `main` back to `develop`)
+  * ✅ **Block force pushes**
