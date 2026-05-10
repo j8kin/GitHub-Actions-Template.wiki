@@ -60,7 +60,7 @@ Add 2 Rulesets — `main` and `develop` (names can differ, but these are clear a
   * Add the App created above to the **Bypass list**
   * Target branch: `main`
   * Enable: **Restrict deletions**
-  * **Disable: Restrict updates**
+  * Enable: **Restrict updates**
   * Enable: **Block force pushes**
 * **`develop` Ruleset**
   * Add the App created above to the **Bypass list**
