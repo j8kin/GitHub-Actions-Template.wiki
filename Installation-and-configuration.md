@@ -26,9 +26,7 @@ The Action `create-release.yaml` could be used to add step which deploy your rel
 ## GitHub Label
 
 To distinguish auto-created PRs, add a `release` label in GitHub:
-* Go to **Issues**
-* Click **Labels**
-* Click **New Label**
+Go to Issues → Labels → New Label
 * Create a new label named `release` (optional: add a description noting it is used by GitHub Actions)
 
 ## GitHub Application
