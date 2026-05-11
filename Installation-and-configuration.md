@@ -20,7 +20,7 @@ Go to Settings → Variables → Repository variables and add:
 
 If neither variable is set, all workflows fall back to `develop` as **WORKING_BRANCH** and `main` as **RELEASE_BRANCH**.
 
-RELEASE_BRANCH is used as Golden source to create release tags and GitHub releases. <br>
+**RELEASE_BRANCH** is used as golden source to create release tags and GitHub releases. <br>
 The Action `create-release.yaml` could be used to add step which deploy your release on production or publish it in npmjs.com for example.
 
 ## GitHub Label
