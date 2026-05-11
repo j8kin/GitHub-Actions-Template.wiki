@@ -14,9 +14,14 @@ If your project uses a different file to store the current version, update `crea
 
 ## Release and working branches
 
-By default, the release branch (used to create GitHub Releases and publish artifacts, e.g. to [npmjs.com](https://www.npmjs.com)) is named `main`. If needed, replace it in both GitHub Actions `*.yml` files.
+Go to Settings → Variables → Repository variables and add:
+* WORKING_BRANCH = your working branch name (e.g. dev)
+* RELEASE_BRANCH = your release branch name (e.g. production)
 
-By default, the integration branch is `develop`.
+If neither variable is set, all workflows fall back to `develop` as **WORKING_BRANCH** and `main` as **RELEASE_BRANCH**.
+
+RELEASE_BRANCH is used as Golden source to create release tags and GitHub releases. <br>
+The Action `create-release.yaml` could be used to add step which deploy your release on production or publish it in npmjs.com for example.
 
 ## GitHub Label
 
