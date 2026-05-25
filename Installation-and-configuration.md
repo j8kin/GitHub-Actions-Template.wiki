@@ -33,6 +33,33 @@ develop ──── (merge) ──► bump-rc-version creates rc tag (e.g. v1.2
 
 Feature PRs accidentally opened against `main` are automatically retargeted to the working branch by `retarget-pr.yml`.
 
+```mermaid
+gitGraph LR:
+   commit id: " "
+   commit id: "  "
+   branch develop
+   checkout develop
+   commit id: "   "
+   branch feature/my-feature
+   checkout feature/my-feature
+   commit id: "New Feature Work"
+   checkout develop
+   commit id: "    "
+   checkout main
+   merge develop id: "release PR merged" tag: "v1.1.3"
+   branch bugfix/my-fix
+   checkout bugfix/my-fix
+   commit id: "bug fix work"
+   checkout develop
+   merge bugfix/my-fix id: "BugFix PR merged" tag: "v1.1.4-rc1"
+   checkout main
+   merge develop id: "prev release PR" tag: "v1.1.4"
+   checkout develop
+   merge feature/my-feature id: "New Feature PR merged" tag: "v1.2.0-rc1"
+   checkout main
+   merge develop id: "release PR merged" tag: "v1.2.0"
+```
+
 # Additional Configuration
 
 ## Release version file
