@@ -17,8 +17,8 @@ If your project uses a file to store the current version and you want to update 
 ## Release and working branches
 
 Go to Settings → Secretes and Variables → Actions → Repository variables and add:
-* WORKING_BRANCH = your working branch name (e.g. dev)
-* RELEASE_BRANCH = your release branch name (e.g. production)
+* `WORKING_BRANCH` = your working branch name (e.g. dev)
+* `RELEASE_BRANCH` = your release branch name (e.g. production)
 
 If neither variable is set, all workflows fall back to `develop` as **WORKING_BRANCH** and `main` as **RELEASE_BRANCH**.
 
