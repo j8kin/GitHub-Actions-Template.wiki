@@ -46,7 +46,8 @@ gitGraph LR:
    checkout develop
    commit id: "    "
    checkout main
-   merge develop id: "release PR merged" tag: "v1.1.3"
+   merge develop id: "old release PR merged" tag: "v1.1.3"
+   checkout develop
    branch bugfix/my-fix
    checkout bugfix/my-fix
    commit id: "bug fix work"
@@ -55,7 +56,7 @@ gitGraph LR:
    checkout main
    merge develop id: "prev release PR" tag: "v1.1.4"
    checkout develop
-   merge feature/my-feature id: "New Feature PR merged" tag: "v1.2.0-rc1"
+   merge feature/my-feature id: "New Feature PR merged" tag: "v1.2.0-rc2"
    checkout main
    merge develop id: "release PR merged" tag: "v1.2.0"
 ```
