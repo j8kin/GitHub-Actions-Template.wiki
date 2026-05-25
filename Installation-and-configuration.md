@@ -10,7 +10,9 @@ Additional file that may vary per project:
 # Additional Configuration
 ## Release version file
 
-If your project uses a different file to store the current version, update `create-release-from-main.yml` to reference that file instead of `package.json`.
+If your project uses a file to store the current version and you want to update it as a part of release creation, then go to Settings → Secretes and Variables → Actions → Repository variables and add:
+`VERSION_FILE` (mandatory): name of file where project version is stored, for example 'project.json'
+`VERSION_FIELD` (optional): name of the field where this version is stored, by default it is `version`
 
 ## Release and working branches
 
