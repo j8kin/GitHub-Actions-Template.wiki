@@ -14,6 +14,7 @@ If your project uses a file to store the current version and you want to update 
 * `VERSION_FILE` (mandatory): name of file where project version is stored (e.g. 'project.json')
 * `VERSION_FIELD` (optional): name of the field where this version is stored, by default it is `version`
 
+**Attention** Do not change version manually in project file in any branches!
 ## Release and working branches
 
 Go to Settings → Secretes and Variables → Actions → Repository variables and add:
