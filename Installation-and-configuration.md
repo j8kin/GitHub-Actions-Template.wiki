@@ -14,7 +14,7 @@ If your project uses a different file to store the current version, update `crea
 
 ## Release and working branches
 
-Go to Settings → Variables → Repository variables and add:
+Go to Settings → Secretes and Variables → Actions → Repository variables and add:
 * WORKING_BRANCH = your working branch name (e.g. dev)
 * RELEASE_BRANCH = your release branch name (e.g. production)
 
